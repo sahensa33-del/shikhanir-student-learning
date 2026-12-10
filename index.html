@@ -1,87 +1,385 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172554">
-<title>SHIKHANIR Learning App</title>
+<title>SHIKHANIR Admin Dashboard</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5ff;color:#172554}
-header{background:linear-gradient(120deg,#172554,#2563eb);color:white;text-align:center;padding:24px}
-.brand{font-size:29px;font-weight:900;letter-spacing:2px}
-.tagline{font-size:12px;margin-top:7px;color:#dbeafe}
-.container{max-width:440px;margin:28px auto;padding:16px}
-.card{background:white;border-radius:20px;padding:24px;box-shadow:0 8px 30px #17255415}
-h2{text-align:center}
-.sub{text-align:center;color:#64748b;font-size:13px}
-input{width:100%;padding:14px;margin:9px 0;border:1px solid #dbeafe;border-radius:10px;font-size:15px;background:#f8fafc}
-button{width:100%;border:0;padding:14px;border-radius:11px;background:#2563eb;color:white;font-size:15px;font-weight:bold;margin-top:10px}
-button.secondary{background:#7c3aed}
-button.logout{background:#dc2626}
-.notice{background:#eff6ff;padding:12px;border-radius:10px;font-size:12px;color:#1e40af;margin-top:15px}
-.status{font-size:13px;text-align:center;margin-top:14px;overflow-wrap:anywhere}
-.hidden{display:none}
-footer{text-align:center;color:#64748b;font-size:12px;padding:25px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#172554;
+}
+.hidden{display:none!important}
+button{cursor:pointer;font-family:inherit}
+#loginScreen{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:linear-gradient(135deg,#172554,#2563eb);
+}
+.login-card{
+ background:white;
+ width:100%;
+ max-width:420px;
+ padding:30px;
+ border-radius:22px;
+ box-shadow:0 15px 50px #0003;
+}
+.brand{text-align:center;font-size:30px;font-weight:900;letter-spacing:2px}
+.tag{text-align:center;color:#64748b;font-size:13px;margin:7px 0 25px}
+input{
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ border:1px solid #cbd5e1;
+ border-radius:10px;
+ font-size:15px;
+}
+.primary{
+ width:100%;
+ border:0;
+ background:#2563eb;
+ color:white;
+ padding:14px;
+ border-radius:10px;
+ font-size:15px;
+ font-weight:bold;
+ margin-top:10px;
+}
+.status{text-align:center;font-size:13px;margin-top:12px;overflow-wrap:anywhere}
+.layout{min-height:100vh;display:flex}
+.sidebar{
+ width:255px;
+ background:#172554;
+ color:white;
+ padding:20px 14px;
+ flex-shrink:0;
+}
+.side-brand{padding:8px 12px 22px}
+.side-brand strong{font-size:23px;letter-spacing:2px}
+.side-brand small{display:block;color:#bfdbfe;margin-top:5px}
+.menu-title{
+ font-size:11px;
+ color:#93c5fd;
+ padding:15px 12px 7px;
+ text-transform:uppercase;
+ letter-spacing:1px;
+}
+.nav-btn{
+ display:block;
+ width:100%;
+ border:0;
+ text-align:left;
+ padding:12px;
+ margin:3px 0;
+ border-radius:9px;
+ background:transparent;
+ color:#dbeafe;
+ font-size:14px;
+}
+.nav-btn:hover,.nav-btn.active{background:#2563eb;color:white}
+.main{flex:1;min-width:0}
+.topbar{
+ background:white;
+ padding:15px 22px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ box-shadow:0 2px 12px #17255410;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+.top-left{display:flex;align-items:center;gap:12px}
+.menu-toggle{
+ border:0;
+ background:#eff6ff;
+ color:#172554;
+ border-radius:9px;
+ padding:9px 12px;
+ font-size:20px;
+}
+.admin-pill{
+ background:#dbeafe;
+ color:#1d4ed8;
+ padding:9px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+}
+.content{padding:24px;max-width:1250px;margin:auto}
+.welcome{
+ background:linear-gradient(120deg,#172554,#2563eb);
+ color:white;
+ border-radius:18px;
+ padding:24px;
+ margin-bottom:22px;
+}
+.welcome h1{margin:0 0 8px;font-size:25px}
+.welcome p{margin:0;color:#dbeafe;font-size:13px}
+.section-heading{font-size:19px;margin:25px 0 14px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:14px;
+}
+.module{
+ background:white;
+ border:1px solid #e2e8f0;
+ border-radius:15px;
+ padding:18px;
+ min-height:115px;
+ text-align:left;
+ color:#172554;
+ box-shadow:0 4px 14px #17255408;
+}
+.module:hover{border-color:#60a5fa;transform:translateY(-2px)}
+.module .emoji{font-size:25px;display:block;margin-bottom:12px}
+.module strong{display:block;font-size:14px}
+.module small{display:block;color:#64748b;margin-top:7px;line-height:1.4}
+.panel{
+ background:white;
+ padding:22px;
+ border-radius:16px;
+ border:1px solid #e2e8f0;
+}
+.panel h2{margin-top:0}
+.panel p{color:#64748b;line-height:1.6}
+.info{
+ background:#eff6ff;
+ color:#1e40af;
+ border-radius:10px;
+ padding:13px;
+ font-size:13px;
+ line-height:1.6;
+ margin-top:15px;
+}
+.logout{
+ border:0;
+ background:#dc2626;
+ color:white;
+ padding:10px 16px;
+ border-radius:9px;
+ font-weight:bold;
+}
+.mobile-overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0007;
+ z-index:8;
+}
+footer{text-align:center;color:#94a3b8;padding:25px;font-size:12px}
+@media(max-width:760px){
+ .sidebar{
+  position:fixed;
+  top:0;bottom:0;left:0;
+  z-index:10;
+  transform:translateX(-100%);
+  transition:.25s;
+  overflow-y:auto;
+ }
+ .sidebar.open{transform:translateX(0)}
+ .mobile-overlay.show{display:block}
+ .content{padding:15px}
+ .topbar{padding:12px 14px}
+ .welcome{padding:20px}
+ .welcome h1{font-size:21px}
+ .admin-pill{font-size:11px}
+}
 </style>
 </head>
+
 <body>
 
-<header>
- <div class="brand">SHIKHANIR</div>
- <div><b>STUDY CENTER</b></div>
- <div class="tagline">Learn • Practice • Achieve</div>
-</header>
+<section id="loginScreen">
+ <div class="login-card">
+  <div class="brand">SHIKHANIR</div>
+  <div style="text-align:center;font-weight:bold">STUDY CENTER</div>
+  <div class="tag">Learn • Practice • Achieve</div>
 
-<div class="container">
+  <h2 style="text-align:center">Admin Login</h2>
+  <input id="email" type="email" placeholder="Admin Email" autocomplete="username">
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+  <button class="primary" id="loginBtn">ADMIN LOGIN</button>
+  <div id="loginMessage" class="status"></div>
 
-<section id="loginBox" class="card">
- <h2>Admin Login</h2>
- <p class="sub">SHIKHANIR Learning App</p>
-
- <input id="email" type="email" placeholder="Admin Email" autocomplete="username">
- <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-
- <button id="loginBtn">ADMIN LOGIN</button>
-
- <div id="message" class="status"></div>
-
- <div class="notice">
- Only authorized SHIKHANIR administrators can access this panel.
+  <div class="info">
+   Only authorized SHIKHANIR administrators can access this panel.
+  </div>
  </div>
 </section>
 
-<section id="dashboard" class="card hidden">
- <h2>Admin Dashboard</h2>
- <p class="sub">Welcome to SHIKHANIR</p>
+<div id="appScreen" class="hidden">
+ <div class="mobile-overlay" id="overlay"></div>
 
- <div class="notice">
-  <b>Logged in Admin:</b>
-  <div id="adminName" style="font-size:20px;margin-top:8px"></div>
-  <div id="adminEmail" style="margin-top:6px"></div>
+ <div class="layout">
+  <aside class="sidebar" id="sidebar">
+   <div class="side-brand">
+    <strong>SHIKHANIR</strong>
+    <small>ADMINISTRATION PANEL</small>
+   </div>
+
+   <div class="menu-title">Main</div>
+   <button class="nav-btn active" data-page="overview">🏠 Dashboard Overview</button>
+
+   <div class="menu-title">Students</div>
+   <button class="nav-btn" data-page="approval">✅ Student Approval</button>
+   <button class="nav-btn" data-page="pending">⏳ Pending Students</button>
+   <button class="nav-btn" data-page="students">👨‍🎓 Student Management</button>
+
+   <div class="menu-title">Learning</div>
+   <button class="nav-btn" data-page="live">🔴 Live Classes</button>
+   <button class="nav-btn" data-page="recorded">🎬 Recorded Classes</button>
+   <button class="nav-btn" data-page="notes">📚 Study Notes</button>
+   <button class="nav-btn" data-page="questions">❓ Ask Questions</button>
+
+   <div class="menu-title">Community</div>
+   <button class="nav-btn" data-page="social">📱 Reels & Posts</button>
+   <button class="nav-btn" data-page="discussion">💬 Discussion Monitor</button>
+
+   <div class="menu-title">Examination</div>
+   <button class="nav-btn" data-page="tests">📝 MCQ Mock Tests</button>
+   <button class="nav-btn" data-page="results">🏆 Results & Ranking</button>
+   <button class="nav-btn" data-page="champion">🥇 Weekly Champion</button>
+
+   <div class="menu-title">Management</div>
+   <button class="nav-btn" data-page="notices">📢 Notices & Notifications</button>
+   <button class="nav-btn" data-page="settings">⚙️ Settings</button>
+  </aside>
+
+  <main class="main">
+   <header class="topbar">
+    <div class="top-left">
+     <button class="menu-toggle" id="menuToggle">☰</button>
+     <strong id="topTitle">Dashboard</strong>
+    </div>
+    <div class="admin-pill" id="adminBadge">ADMIN</div>
+   </header>
+
+   <div class="content">
+
+    <section id="overviewPage">
+     <div class="welcome">
+      <h1>SHIKHANIR Admin Dashboard</h1>
+      <p>Manage your learning center from one place.</p>
+      <p id="welcomeAdmin" style="margin-top:12px;font-weight:bold"></p>
+     </div>
+
+     <h2 class="section-heading">Administration</h2>
+     <div class="grid">
+      <button class="module" data-open="approval">
+       <span class="emoji">✅</span><strong>Student Approval</strong>
+       <small>Approve or reject student accounts</small>
+      </button>
+      <button class="module" data-open="pending">
+       <span class="emoji">⏳</span><strong>Pending Students</strong>
+       <small>Review pending applications</small>
+      </button>
+      <button class="module" data-open="students">
+       <span class="emoji">👨‍🎓</span><strong>Student Management</strong>
+       <small>Manage student information</small>
+      </button>
+     </div>
+
+     <h2 class="section-heading">Learning Management</h2>
+     <div class="grid">
+      <button class="module" data-open="live">
+       <span class="emoji">🔴</span><strong>Live Classes</strong>
+       <small>Manage live learning sessions</small>
+      </button>
+      <button class="module" data-open="recorded">
+       <span class="emoji">🎬</span><strong>Recorded Classes</strong>
+       <small>Manage recorded lessons</small>
+      </button>
+      <button class="module" data-open="notes">
+       <span class="emoji">📚</span><strong>Study Notes</strong>
+       <small>Publish class-wise study materials</small>
+      </button>
+      <button class="module" data-open="questions">
+       <span class="emoji">❓</span><strong>Ask Questions</strong>
+       <small>Answer students privately</small>
+      </button>
+     </div>
+
+     <h2 class="section-heading">Community Management</h2>
+     <div class="grid">
+      <button class="module" data-open="social">
+       <span class="emoji">📱</span><strong>Reels & Posts</strong>
+       <small>Manage student posts, videos and reports</small>
+      </button>
+      <button class="module" data-open="discussion">
+       <span class="emoji">💬</span><strong>Discussion Monitor</strong>
+       <small>Monitor class discussions</small>
+      </button>
+     </div>
+
+     <h2 class="section-heading">Examination & Results</h2>
+     <div class="grid">
+      <button class="module" data-open="tests">
+       <span class="emoji">📝</span><strong>MCQ Mock Tests</strong>
+       <small>Create and manage class-wise tests</small>
+      </button>
+      <button class="module" data-open="results">
+       <span class="emoji">🏆</span><strong>Results & Ranking</strong>
+       <small>Manage student results</small>
+      </button>
+      <button class="module" data-open="champion">
+       <span class="emoji">🥇</span><strong>Weekly Champion</strong>
+       <small>Weekly top three students</small>
+      </button>
+     </div>
+
+     <h2 class="section-heading">Other Management</h2>
+     <div class="grid">
+      <button class="module" data-open="notices">
+       <span class="emoji">📢</span><strong>Notices & Notifications</strong>
+       <small>Publish important announcements</small>
+      </button>
+      <button class="module" data-open="settings">
+       <span class="emoji">⚙️</span><strong>Settings</strong>
+       <small>Manage app settings</small>
+      </button>
+     </div>
+
+     <div class="info">
+      Dashboard structure is ready. Connect Firebase services in the next development steps.
+     </div>
+    </section>
+
+    <section id="modulePage" class="hidden">
+     <div class="panel">
+      <h2 id="moduleTitle">Management</h2>
+      <p id="moduleDescription"></p>
+      <div class="info">
+       This section is currently under development.
+       Its real Firebase functions will be added step by step.
+       No student records or posts are being changed here yet.
+      </div>
+      <button class="primary" id="backBtn">← Back to Dashboard</button>
+     </div>
+    </section>
+
+    <footer>
+     SHIKHANIR STUDY CENTER<br><br>
+     Education • Discipline • Excellence
+    </footer>
+   </div>
+  </main>
  </div>
-
- <h3>Administration</h3>
- <p>Student Management — Coming Soon</p>
- <p>Study Materials — Coming Soon</p>
- <p>Online Tests — Coming Soon</p>
- <p>Results & Leaderboard — Coming Soon</p>
- <p>Notices & Community — Coming Soon</p>
-
- <button id="logoutBtn" class="logout">LOGOUT</button>
- <div id="dashboardMessage" class="status"></div>
-</section>
-
 </div>
 
-<footer>
- SHIKHANIR STUDY CENTER
- <br><br>
- Education • Discipline • Excellence
-</footer>
-
 <script type="module">
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
@@ -112,73 +410,136 @@ const admins = {
  "Y5nnPpPx4xRev41i8aQNP99pjeH2": "MP"
 };
 
-const loginBox = document.getElementById("loginBox");
-const dashboard = document.getElementById("dashboard");
-const message = document.getElementById("message");
+const pages = {
+ overview:["Dashboard Overview","Welcome to SHIKHANIR Administration."],
+ approval:["Student Approval","Review and approve student registration requests."],
+ pending:["Pending Students","View students waiting for approval."],
+ students:["Student Management","Manage student profiles, classes and accounts."],
+ live:["Live Classes","Create and manage live classes."],
+ recorded:["Recorded Classes","Manage recorded lessons and recordings."],
+ notes:["Study Notes","Publish notes for Classes V to X."],
+ questions:["Ask Questions","Answer private student questions with text, images or voice."],
+ social:["Reels & Posts Management","Manage Reels, Posts, Likes, Comments, Reports and student posting permissions."],
+ discussion:["Discussion Monitor","Monitor class-wise discussions and moderate inappropriate content."],
+ tests:["MCQ Mock Tests","Create and publish class-wise MCQ mock tests."],
+ results:["Results & Ranking","View test results and student rankings."],
+ champion:["Weekly Champion","Manage weekly 1st, 2nd and 3rd positions."],
+ notices:["Notices & Notifications","Publish important student announcements."],
+ settings:["Settings","Manage SHIKHANIR Learning App settings."]
+};
 
-function showLogin(text = "") {
- loginBox.classList.remove("hidden");
- dashboard.classList.add("hidden");
- message.textContent = text;
+const loginScreen = document.getElementById("loginScreen");
+const appScreen = document.getElementById("appScreen");
+const loginMessage = document.getElementById("loginMessage");
+
+function showLogin(message=""){
+ loginScreen.classList.remove("hidden");
+ appScreen.classList.add("hidden");
+ loginMessage.textContent=message;
 }
 
-function showDashboard(user) {
- loginBox.classList.add("hidden");
- dashboard.classList.remove("hidden");
- document.getElementById("adminName").textContent = admins[user.uid];
- document.getElementById("adminEmail").textContent = user.email || "";
+function showApp(user){
+ loginScreen.classList.add("hidden");
+ appScreen.classList.remove("hidden");
+ const name=admins[user.uid];
+ document.getElementById("adminBadge").textContent=name;
+ document.getElementById("welcomeAdmin").textContent="Logged in as: "+name;
 }
 
-document.getElementById("loginBtn").addEventListener("click", async () => {
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const btn=document.getElementById("loginBtn");
 
- if (!email || !password) {
-  message.textContent = "Please enter Email and Password.";
+ if(!email||!password){
+  loginMessage.textContent="Please enter Email and Password.";
   return;
  }
 
- const btn = document.getElementById("loginBtn");
- btn.disabled = true;
- btn.textContent = "Checking...";
+ btn.disabled=true;
+ btn.textContent="Checking...";
 
- try {
-  await setPersistence(auth, browserLocalPersistence);
-  const result = await signInWithEmailAndPassword(auth, email, password);
+ try{
+  await setPersistence(auth,browserLocalPersistence);
+  const result=await signInWithEmailAndPassword(auth,email,password);
 
-  if (!admins[result.user.uid]) {
+  if(!admins[result.user.uid]){
    await signOut(auth);
-   message.textContent = "Access denied. This account is not an authorized Admin.";
+   loginMessage.textContent="Access denied. Unauthorized Admin.";
   }
- } catch (error) {
-  message.textContent = "Login failed: " + error.message;
- } finally {
-  btn.disabled = false;
-  btn.textContent = "ADMIN LOGIN";
+ }catch(error){
+  loginMessage.textContent="Login failed: "+error.message;
+ }finally{
+  btn.disabled=false;
+  btn.textContent="ADMIN LOGIN";
  }
+}
+
+document.getElementById("loginBtn").addEventListener("click",login);
+
+document.getElementById("password").addEventListener("keydown",e=>{
+ if(e.key==="Enter") login();
 });
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
- try {
-  await signOut(auth);
-  showLogin("You have logged out successfully.");
- } catch (error) {
-  document.getElementById("dashboardMessage").textContent = error.message;
- }
-});
-
-onAuthStateChanged(auth, async (user) => {
- if (!user) {
+onAuthStateChanged(auth,async user=>{
+ if(!user){
   showLogin();
   return;
  }
-
- if (admins[user.uid]) {
-  showDashboard(user);
- } else {
+ if(admins[user.uid]){
+  showApp(user);
+ }else{
   await signOut(auth);
   showLogin("Access denied. Unauthorized account.");
  }
+});
+
+function openPage(page){
+ if(!pages[page]) return;
+
+ document.getElementById("overviewPage").classList.toggle("hidden",page!=="overview");
+ document.getElementById("modulePage").classList.toggle("hidden",page==="overview");
+
+ document.getElementById("topTitle").textContent=pages[page][0];
+ document.getElementById("moduleTitle").textContent=pages[page][0];
+ document.getElementById("moduleDescription").textContent=pages[page][1];
+
+ document.querySelectorAll(".nav-btn").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.page===page);
+ });
+
+ closeMenu();
+ window.scrollTo(0,0);
+}
+
+document.querySelectorAll("[data-page]").forEach(btn=>{
+ btn.addEventListener("click",()=>openPage(btn.dataset.page));
+});
+
+document.querySelectorAll("[data-open]").forEach(btn=>{
+ btn.addEventListener("click",()=>openPage(btn.dataset.open));
+});
+
+document.getElementById("backBtn").addEventListener("click",()=>openPage("overview"));
+
+const sidebar=document.getElementById("sidebar");
+const overlay=document.getElementById("overlay");
+
+function closeMenu(){
+ sidebar.classList.remove("open");
+ overlay.classList.remove("show");
+}
+
+document.getElementById("menuToggle").addEventListener("click",()=>{
+ sidebar.classList.toggle("open");
+ overlay.classList.toggle("show");
+});
+
+overlay.addEventListener("click",closeMenu);
+
+document.getElementById("logoutBtn")?.addEventListener("click",async()=>{
+ await signOut(auth);
+ showLogin("You have logged out successfully.");
 });
 </script>
 
